@@ -89,9 +89,10 @@
      ───────────────────────────────────── */
     nav {
       position: fixed;
-      top: 20px; left: 24px;
+      top: 20px; left: 50%;
+      transform: translateX(-50%);
       width: calc(100% - 48px);
-      max-width: 1200px;
+      max-width: 1100px;
       z-index: 100;
       display: flex;
       align-items: center;
@@ -165,8 +166,8 @@
     }
 
     .hero-inner {
-      max-width: 1200px;
-      margin: 0;
+      max-width: 1100px;
+      margin: 0 auto;
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 80px;
@@ -328,8 +329,8 @@
       z-index: 1;
     }
     .section-inner {
-      max-width: 1200px;
-      margin: 0;
+      max-width: 1100px;
+      margin: 0 auto;
     }
     .section-label {
       font-size: 0.8rem;
