@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tamanna — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:          #FAFAF8;
+      --surface:     #FFFFFF;
+      --accent:      #8875F5;
+      --accent-soft: #EDE9FF;
+      --accent-mid:  #C4B8FC;
+      --text:        #1A1A1A;
+      --muted:       #6B6B6B;
+      --border:      #E8E4F0;
+      --radius:      16px;
+      --serif:       'Cormorant Garamond', Georgia, serif;
+      --sans:        'DM Sans', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      font-weight: 400;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ── SCROLLBAR ── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--accent-mid); border-radius: 99px; }
+
+    /* ─────────────────────────────────────
+       NAVBAR
+    ───────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 48px;
+      height: 64px;
+      background: rgba(250, 250, 248, 0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      transition: box-shadow 0.3s;
+    }
+    nav.scrolled { box-shadow: 0 4px 24px rgba(136,117,245,0.08); }
+
+    .nav-logo {
+      font-family: var(--serif);
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: var(--text);
+      letter-spacing: 0.01em;
+      text-decoration: none;
+    }
+    .nav-logo span { color: var(--accent); }
+
+    .nav-links {
+      display: flex;
+      gap: 36px;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--muted);
+      text-decoration: none;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -3px; left: 0;
+      width: 0; height: 1.5px;
+      background: var(--accent);
+      transition: width 0.25s ease;
+    }
+    .nav-links a:hover { color: var(--accent); }
+    .nav-links a:hover::after { width: 100%; }
+
+    /* ─────────────────────────────────────
+       HERO
+    ───────────────────────────────────── */
+    #home {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 100px 48px 60px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* decorative bg blob */
+    #home::before {
+      content: '';
+      position: absolute;
+      top: -120px; right: -120px;
+      width: 520px; height: 520px;
+      background: radial-gradient(circle, #D6CCFF 0%, transparent 70%);
+      border-radius: 50%;
+      opacity: 0.45;
+      pointer-events: none;
+    }
+    #home::after {
+      content: '';
+      position: absolute;
+      bottom: -80px; left: -60px;
+      width: 360px; height: 360px;
+      background: radial-gradient(circle, #E8F5E9 0%, transparent 70%);
+      border-radius: 50%;
+      opacity: 0.5;
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+      width: 100%;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 6px 14px;
+      border-radius: 99px;
+      margin-bottom: 20px;
+    }
+    .hero-eyebrow::before { content: '✦'; font-size: 0.65rem; }
+
+    .hero-text h1 {
+      font-family: var(--serif);
+      font-size: clamp(2.6rem, 5vw, 4.2rem);
+      font-weight: 600;
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      margin-bottom: 8px;
+    }
+    .hero-text h1 em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .hero-tagline {
+      font-size: 1rem;
+      color: var(--muted);
+      max-width: 420px;
+      line-height: 1.8;
+      margin: 20px 0 36px;
+    }
+    .hero-tagline strong { color: var(--text); font-weight: 500; }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 36px;
+    }
+    .badge {
+      font-size: 0.78rem;
+      padding: 5px 12px;
+      border-radius: 99px;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      background: var(--surface);
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 13px 28px;
+      border-radius: 99px;
+      font-family: var(--sans);
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      letter-spacing: 0.02em;
+      transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+      box-shadow: 0 4px 20px rgba(136,117,245,0.35);
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(136,117,245,0.45);
+      background: #7262e8;
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 1.5px solid var(--border);
+      padding: 12px 26px;
+      border-radius: 99px;
+      font-family: var(--sans);
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      transition: border-color 0.2s, color 0.2s, transform 0.2s;
+    }
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    /* Hero photo placeholder */
+    .hero-photo {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .photo-frame {
+      position: relative;
+      width: 360px;
+      height: 420px;
+    }
+    .photo-frame::before {
+      content: '';
+      position: absolute;
+      inset: -12px;
+      border-radius: 40% 60% 55% 45% / 45% 40% 60% 55%;
+      border: 2px dashed var(--accent-mid);
+      opacity: 0.5;
+      animation: morphBorder 8s ease-in-out infinite;
+    }
+    @keyframes morphBorder {
+      0%,100% { border-radius: 40% 60% 55% 45% / 45% 40% 60% 55%; }
+      50%      { border-radius: 60% 40% 45% 55% / 55% 60% 40% 45%; }
+    }
+    .photo-placeholder {
+      width: 100%;
+      height: 100%;
+      border-radius: 36px;
+      background: linear-gradient(135deg, var(--accent-soft) 0%, #F0EBFF 50%, #E8E4FF 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      border: 2px solid var(--border);
+      overflow: hidden;
+      position: relative;
+    }
+    .photo-placeholder .ph-icon {
+      font-size: 3rem;
+      opacity: 0.35;
+    }
+    .photo-placeholder .ph-label {
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      background: rgba(255,255,255,0.7);
+      padding: 6px 14px;
+      border-radius: 99px;
+      border: 1px solid var(--border);
+    }
+
+    /* ─────────────────────────────────────
+       SECTION SHARED STYLES
+    ───────────────────────────────────── */
+    section {
+      padding: 100px 48px;
+    }
+    .section-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+    .section-title {
+      font-family: var(--serif);
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      font-weight: 600;
+      line-height: 1.2;
+      margin-bottom: 14px;
+    }
+    .section-subtitle {
+      font-size: 0.97rem;
+      color: var(--muted);
+      max-width: 500px;
+      line-height: 1.75;
+    }
+    .section-header { margin-bottom: 60px; }
+
+    /* ─────────────────────────────────────
+       ABOUT
+    ───────────────────────────────────── */
+    #about { background: var(--surface); }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .about-text p {
+      font-size: 1.05rem;
+      line-height: 1.9;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+    .about-text p strong { color: var(--text); font-weight: 500; }
+
+    .about-stats {
+      display: flex;
+      gap: 32px;
+      margin-top: 36px;
+      padding-top: 32px;
+      border-top: 1px solid var(--border);
+    }
+    .stat-item { flex: 1; }
+    .stat-number {
+      font-family: var(--serif);
+      font-size: 2.2rem;
+      font-weight: 600;
+      color: var(--accent);
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+    .stat-desc {
+      font-size: 0.8rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .about-visual {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .about-img-placeholder {
+      width: 100%;
+      aspect-ratio: 4/3;
+      border-radius: var(--radius);
+      background: linear-gradient(135deg, var(--accent-soft), #F5F0FF);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      border: 1.5px solid var(--border);
+    }
+    .about-img-placeholder .ph-icon { font-size: 2.5rem; opacity: 0.3; }
+    .about-img-placeholder .ph-label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      background: rgba(255,255,255,0.8);
+      padding: 5px 12px;
+      border-radius: 99px;
+      border: 1px solid var(--border);
+    }
+
+    .about-quote {
+      background: var(--accent-soft);
+      border-left: 3px solid var(--accent);
+      padding: 18px 22px;
+      border-radius: 0 var(--radius) var(--radius) 0;
+      font-family: var(--serif);
+      font-size: 1.1rem;
+      font-style: italic;
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* ─────────────────────────────────────
+       SKILLS
+    ───────────────────────────────────── */
+    #skills { background: var(--bg); }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .skill-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 24px;
+      padding: 36px 32px;
+      transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+      position: relative;
+      overflow: hidden;
+    }
+    .skill-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-mid));
+      opacity: 0;
+      transition: opacity 0.25s;
+    }
+    .skill-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 48px rgba(136,117,245,0.12);
+      border-color: var(--accent-mid);
+    }
+    .skill-card:hover::before { opacity: 1; }
+
+    .skill-icon {
+      width: 52px; height: 52px;
+      background: var(--accent-soft);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      margin-bottom: 22px;
+    }
+    .skill-card h3 {
+      font-family: var(--serif);
+      font-size: 1.35rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+      color: var(--text);
+    }
+    .skill-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .skill-list li {
+      font-size: 0.88rem;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .skill-list li::before {
+      content: '→';
+      color: var(--accent);
+      font-size: 0.75rem;
+    }
+
+    /* ─────────────────────────────────────
+       HOBBIES
+    ───────────────────────────────────── */
+    #hobbies { background: var(--surface); }
+
+    .hobbies-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .hobby-card {
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      transition: transform 0.25s, box-shadow 0.25s;
+      cursor: default;
+    }
+    .hobby-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 36px rgba(136,117,245,0.1);
+    }
+    .hobby-img-placeholder {
+      width: 100%;
+      aspect-ratio: 16/10;
+      background: linear-gradient(135deg, var(--accent-soft) 0%, #EDE4FF 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      position: relative;
+    }
+    .hobby-img-placeholder .ph-icon { font-size: 2.8rem; opacity: 0.3; }
+    .hobby-img-placeholder .ph-label {
+      font-size: 0.75rem;
+      color: var(--muted);
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background: rgba(255,255,255,0.8);
+      padding: 5px 12px;
+      border-radius: 99px;
+      border: 1px solid var(--border);
+    }
+
+    .hobby-foot {
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .hobby-foot .hobby-emoji { font-size: 1.1rem; }
+    .hobby-foot h4 {
+      font-size: 0.97rem;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .hobbies-note {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 0.9rem;
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    /* ─────────────────────────────────────
+       CONTACT
+    ───────────────────────────────────── */
+    #contact { background: var(--bg); }
+
+    .contact-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    .contact-left .section-title { margin-bottom: 10px; }
+
+    .contact-links {
+      margin-top: 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 18px 22px;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      text-decoration: none;
+      color: var(--text);
+      transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+    }
+    .contact-item:hover {
+      border-color: var(--accent);
+      transform: translateX(4px);
+      box-shadow: 0 4px 20px rgba(136,117,245,0.1);
+    }
+    .contact-item-icon {
+      width: 42px; height: 42px;
+      background: var(--accent-soft);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+    .contact-item-info {}
+    .contact-item-label {
+      font-size: 0.75rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+    .contact-item-value {
+      font-size: 0.9rem;
+      color: var(--text);
+      font-weight: 400;
+    }
+
+    .contact-right {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .contact-img-placeholder {
+      width: 100%;
+      aspect-ratio: 4/3;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #1A1A2E 0%, #16213E 50%, #0F3460 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      border: 1.5px solid var(--border);
+    }
+    .contact-img-placeholder .ph-icon { font-size: 2.5rem; opacity: 0.4; }
+    .contact-img-placeholder .ph-label {
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.6);
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background: rgba(255,255,255,0.1);
+      padding: 5px 12px;
+      border-radius: 99px;
+      border: 1px solid rgba(255,255,255,0.15);
+    }
+
+    .closing-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 20px;
+      padding: 24px 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .closing-card .sparkle {
+      font-size: 1.1rem;
+    }
+    .closing-card p {
+      font-family: var(--serif);
+      font-size: 1.05rem;
+      font-style: italic;
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .closing-card .thank-you {
+      font-size: 0.85rem;
+      font-family: var(--sans);
+      font-style: normal;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    /* ─────────────────────────────────────
+       FOOTER
+    ───────────────────────────────────── */
+    footer {
+      text-align: center;
+      padding: 32px 48px;
+      border-top: 1px solid var(--border);
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    footer span { color: var(--accent); }
+
+    /* ─────────────────────────────────────
+       FADE-IN ANIMATION
+    ───────────────────────────────────── */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ─────────────────────────────────────
+       RESPONSIVE
+    ───────────────────────────────────── */
+    @media (max-width: 900px) {
+      nav { padding: 0 24px; }
+      .nav-links { gap: 20px; }
+      section { padding: 80px 24px; }
+      #home { padding: 100px 24px 60px; }
+
+      .hero-inner,
+      .about-grid,
+      .contact-wrapper {
+        grid-template-columns: 1fr;
+        gap: 48px;
+      }
+      .hero-photo { order: -1; }
+      .photo-frame { width: 280px; height: 320px; }
+      .skills-grid { grid-template-columns: 1fr; gap: 16px; }
+    }
+
+    @media (max-width: 600px) {
+      .nav-links { display: none; }
+      .hobbies-grid { grid-template-columns: 1fr; }
+      .about-stats { flex-wrap: wrap; gap: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ╔══════════════════════════════════╗
+       ║            NAVBAR               ║
+       ╚══════════════════════════════════╝ -->
+  <nav id="navbar">
+    <a href="#home" class="nav-logo">Taman<span>na</span></a>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#hobbies">Hobbies</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- ╔══════════════════════════════════╗
+       ║             HERO                ║
+       ╚══════════════════════════════════╝ -->
+  <section id="home">
+    <div class="hero-inner">
+
+      <div class="hero-text">
+        <div class="hero-eyebrow">Available for collaborations</div>
+        <h1>Hi, I'm <em>Tamanna</em></h1>
+
+        <p class="hero-tagline">
+          <strong>International student</strong> currently studying in Korea &nbsp;·&nbsp;
+          <strong>Creative learner</strong> &nbsp;·&nbsp;
+          Future tech professional who enjoys peaceful moments, creativity, and simply being herself.
+        </p>
+
+        <div class="hero-badges">
+          <span class="badge">🇰🇷 Based in Korea</span>
+          <span class="badge">🎨 UI/UX Design</span>
+          <span class="badge">💻 Tech Enthusiast</span>
+          <span class="badge">✨ Creative</span>
+        </div>
+
+        <div class="hero-cta">
+          <a href="#about" class="btn-primary">Get to Know Me</a>
+          <a href="#contact" class="btn-outline">Say Hello ✉️</a>
+        </div>
+      </div>
+
+      <div class="hero-photo">
+        <div class="photo-frame">
+          <div class="photo-placeholder">
+            <div class="ph-icon">🌸</div>
+            <!-- Replace this div with <img src="your-photo.jpg" alt="Tamanna" style="width:100%;height:100%;object-fit:cover;" /> -->
+            <span class="ph-label">Your Photo Here</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ╔══════════════════════════════════╗
+       ║            ABOUT                ║
+       ╚══════════════════════════════════╝ -->
+  <section id="about">
+    <div class="section-inner">
+
+      <div class="about-grid">
+
+        <div class="about-text fade-in">
+          <div class="section-label">About Me</div>
+          <h2 class="section-title">A little about<br/><em style="font-style:italic;color:var(--accent)">who I am</em></h2>
+
+          <p>
+            Hello! I'm <strong>Tamanna</strong>, an international student currently studying in Korea.
+            I'm interested in <strong>web design, creative technology</strong>, and digital experiences.
+            I enjoy learning tools like Framer and Figma and exploring how design and technology can work together.
+          </p>
+          <p>
+            Besides studying, I love discovering new cafes, listening to music, exploring aesthetic designs,
+            and improving myself every day. My goal is to create projects that are both <strong>useful and visually beautiful</strong>.
+          </p>
+
+          <div class="about-stats">
+            <div class="stat-item">
+              <div class="stat-number">2+</div>
+              <div class="stat-desc">Years Design</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number">10+</div>
+              <div class="stat-desc">Projects Done</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number">∞</div>
+              <div class="stat-desc">Curiosity</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="about-visual fade-in">
+          <div class="about-img-placeholder">
+            <div class="ph-icon">📸</div>
+            <!-- Replace with: <img src="about-photo.jpg" alt="About Tamanna" style="width:100%;height:100%;object-fit:cover;" /> -->
+            <span class="ph-label">About Photo Here</span>
+          </div>
+          <div class="about-quote">
+            "My goal is to create projects that are both useful and visually beautiful."
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ╔══════════════════════════════════╗
+       ║            SKILLS               ║
+       ╚══════════════════════════════════╝ -->
+  <section id="skills">
+    <div class="section-inner">
+
+      <div class="section-header">
+        <div class="section-label">My Skills</div>
+        <h2 class="section-title">Tools &amp; Abilities</h2>
+        <p class="section-subtitle">Here are the tools and skills I use to bring ideas to life.</p>
+      </div>
+
+      <div class="skills-grid">
+
+        <div class="skill-card fade-in">
+          <div class="skill-icon">🎨</div>
+          <h3>Design</h3>
+          <ul class="skill-list">
+            <li>Framer</li>
+            <li>Figma</li>
+            <li>UI/UX Design</li>
+          </ul>
+        </div>
+
+        <div class="skill-card fade-in">
+          <div class="skill-icon">💻</div>
+          <h3>Technology</h3>
+          <ul class="skill-list">
+            <li>Basic HTML / CSS</li>
+            <li>Arduino Projects</li>
+            <li>AI Tools</li>
+            <li>Presentation Design</li>
+          </ul>
+        </div>
+
+        <div class="skill-card fade-in">
+          <div class="skill-icon">🌱</div>
+          <h3>Personal Skills</h3>
+          <ul class="skill-list">
+            <li>Creativity</li>
+            <li>Communication</li>
+            <li>Fast Learning</li>
+            <li>Adaptability</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ╔══════════════════════════════════╗
+       ║            HOBBIES              ║
+       ╚══════════════════════════════════╝ -->
+  <section id="hobbies">
+    <div class="section-inner">
+
+      <div class="section-header">
+        <div class="section-label">Hobbies</div>
+        <h2 class="section-title">Things I Like</h2>
+        <p class="section-subtitle">A few things that make me happy and inspire me every day.</p>
+      </div>
+
+      <div class="hobbies-grid">
+
+        <div class="hobby-card fade-in">
+          <div class="hobby-img-placeholder">
+            <div class="ph-icon">🌹</div>
+            <!-- Replace with: <img src="gardening.jpg" alt="Gardening" style="width:100%;height:100%;object-fit:cover;" /> -->
+            <span class="ph-label">Gardening Photo</span>
+          </div>
+          <div class="hobby-foot">
+            <span class="hobby-emoji">🌱</span>
+            <h4>Gardening</h4>
+          </div>
+        </div>
+
+        <div class="hobby-card fade-in">
+          <div class="hobby-img-placeholder">
+            <div class="ph-icon">🌸</div>
+            <!-- Replace with: <img src="photography.jpg" alt="Photography" style="width:100%;height:100%;object-fit:cover;" /> -->
+            <span class="ph-label">Photography Photo</span>
+          </div>
+          <div class="hobby-foot">
+            <span class="hobby-emoji">📷</span>
+            <h4>Photography</h4>
+          </div>
+        </div>
+
+        <div class="hobby-card fade-in">
+          <div class="hobby-img-placeholder">
+            <div class="ph-icon">🍳</div>
+            <!-- Replace with: <img src="cooking.jpg" alt="Cooking" style="width:100%;height:100%;object-fit:cover;" /> -->
+            <span class="ph-label">Cooking Photo</span>
+          </div>
+          <div class="hobby-foot">
+            <span class="hobby-emoji">👩‍🍳</span>
+            <h4>Cooking</h4>
+          </div>
+        </div>
+
+        <div class="hobby-card fade-in">
+          <div class="hobby-img-placeholder">
+            <div class="ph-icon">🎵</div>
+            <!-- Replace with: <img src="music.jpg" alt="Music" style="width:100%;height:100%;object-fit:cover;" /> -->
+            <span class="ph-label">Music Photo</span>
+          </div>
+          <div class="hobby-foot">
+            <span class="hobby-emoji">🎶</span>
+            <h4>Music</h4>
+          </div>
+        </div>
+
+      </div>
+
+      <p class="hobbies-note">Besides these, I also have many other things I love to do 🤍</p>
+
+    </div>
+  </section>
+
+  <!-- ╔══════════════════════════════════╗
+       ║            CONTACT              ║
+       ╚══════════════════════════════════╝ -->
+  <section id="contact">
+    <div class="section-inner">
+
+      <div class="contact-wrapper">
+
+        <div class="contact-left fade-in">
+          <div class="section-label">Contact</div>
+          <h2 class="section-title">Say Hello 🤍</h2>
+          <p class="section-subtitle">Let's connect and create something meaningful together.</p>
+
+          <div class="contact-links">
+            <a href="mailto:tamannaakter7079@gmail.com" class="contact-item">
+              <div class="contact-item-icon">✉️</div>
+              <div class="contact-item-info">
+                <div class="contact-item-label">Email</div>
+                <div class="contact-item-value">tamannaakter7079@gmail.com</div>
+              </div>
+            </a>
+            <a href="https://instagram.com/tamannnnaaaaa_" target="_blank" class="contact-item">
+              <div class="contact-item-icon">📸</div>
+              <div class="contact-item-info">
+                <div class="contact-item-label">Instagram</div>
+                <div class="contact-item-value">@tamannnnaaaaa_</div>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <div class="contact-right fade-in">
+          <div class="contact-img-placeholder">
+            <div class="ph-icon">🌙</div>
+            <!-- Replace with: <img src="city-night.jpg" alt="City Night View" style="width:100%;height:100%;object-fit:cover;" /> -->
+            <span class="ph-label">City Night Photo</span>
+          </div>
+
+          <div class="closing-card">
+            <span class="sparkle">✦</span>
+            <p>Finding peace in growth, creativity, and being myself.</p>
+            <p class="thank-you">Thank you for visiting my website.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>Designed &amp; built with 🤍 by <span>Tamanna</span> &nbsp;·&nbsp; © 2025</p>
+  </footer>
+
+  <script>
+    // Navbar shadow on scroll
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 20);
+    });
+
+    // Intersection Observer for fade-in
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          // stagger siblings slightly
+          const siblings = entry.target.parentElement.querySelectorAll('.fade-in');
+          siblings.forEach((el, idx) => {
+            if (!el.classList.contains('visible')) {
+              setTimeout(() => el.classList.add('visible'), idx * 100);
+            }
+          });
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+    // Active nav link highlight
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-links a');
+
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(sec => {
+        if (window.scrollY >= sec.offsetTop - 100) current = sec.id;
+      });
+      navLinks.forEach(a => {
+        a.style.color = a.getAttribute('href') === '#' + current ? 'var(--accent)' : '';
+      });
+    });
+  </script>
+
+</body>
+</html>
